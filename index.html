@@ -13,12 +13,13 @@
 <meta name="google-site-verification" content="x0nhLpQLDRb-zRH72jIDcRuziyeCC3b48hvnuQJHbJ8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mulch Calculator by Yard — How Much Mulch Do I Need? (Free Tool)</title>
-<meta name="description" content="Free mulch calculator. Enter your garden area and depth to instantly get cubic yards, cubic feet, and number of bags needed. Works for regular, rubber, and stone mulch.">
+<meta name="description" content="Free mulch calculator: enter garden area and depth to get cubic yards, cubic feet, and bags needed for regular, rubber, or stone mulch.">
 <meta name="keywords" content="mulch calculator, mulch calculator by yard, how much mulch do i need, rubber mulch calculator, mulch cover calculator">
 <link rel="canonical" href="https://yardcalctools.com/">
 <meta property="og:title" content="Mulch Calculator — How Much Mulch Do I Need?">
 <meta property="og:description" content="Free mulch calculator. Get exact cubic yards and bags needed for your garden beds instantly.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://yardcalctools.com/">
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index, follow">
 
@@ -644,10 +645,11 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 600px) {
     .hero { padding: 40px 16px 64px; }
-    nav ul { display: none; }
+    nav { height: auto; min-height: 56px; padding: 8px 14px; flex-wrap: wrap; gap: 4px 12px; } nav ul { gap: 12px; flex-wrap: wrap; }
     .calc-body { padding: 20px 16px; }
   }
 </style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 
@@ -884,6 +886,7 @@
     </ol>
     <p>The results show both 2-cubic-foot bag counts and 3-cubic-foot bag counts, so you can compare prices at your local store regardless of bag size.</p>
 
+  <p><strong>Related guide:</strong> <a href="/blog/how-many-bags-of-mulch-for-200-square-feet">How many bags of mulch for 200 square feet?</a> Worked examples and a quick chart.</p>
   </article>
 
   <!-- FAQ -->
@@ -1016,10 +1019,10 @@
   function calculate() {
     const length = parseFloat(document.getElementById('length').value) || 0;
     const width  = parseFloat(document.getElementById('width').value)  || 0;
-    const depth  = parseFloat(document.getElementById('depth').value)  || 3;
-    const beds   = parseInt(document.getElementById('beds').value)     || 1;
+    const depth  = Math.max(parseFloat(document.getElementById('depth').value) || 3, 0.1);
+    const beds   = Math.max(parseInt(document.getElementById('beds').value) || 1, 1);
 
-    if (!length || !width) {
+    if (!(length > 0) || !(width > 0)) {
       alert('Please enter both length and width of your garden bed.');
       return;
     }
@@ -1042,7 +1045,7 @@
 
     const tips = {
       organic: `For ${depth}" of organic mulch over ${areaSqFt.toFixed(0)} sq ft — buy ${bags2} bags (2 cu ft) or ${Math.ceil(cubicYards)} cubic yard(s) in bulk. Add 10% extra for settling.`,
-      rubber:  `Rubber mulch lasts 10+ years. You need ${cubicYards.toFixed(2)} cubic yards. Buying in bulk? 1 ton of rubber mulch ≈ 1.5 cubic yards at 3" depth.`,
+      rubber:  `Rubber mulch lasts 10+ years. You need ${cubicYards.toFixed(2)} cubic yards. Buying in bulk? 1 ton of rubber mulch is roughly 2.5–3 cubic yards (varies by product, so check with your supplier).`,
       stone:   `Stone is heavy — ${cubicYards.toFixed(2)} cubic yards of pea gravel weighs about ${(cubicYards * 1.4).toFixed(1)} tons. Confirm delivery weight limits before ordering.`
     };
 

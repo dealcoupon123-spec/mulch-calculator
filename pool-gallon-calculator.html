@@ -12,10 +12,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pool Gallon Calculator — Volume & Chemicals (Free Tool)</title>
-<meta name="description" content="Free pool gallon calculator. Enter your pool dimensions to get total gallons, liters, and how much chlorine or shock you need. Works for round, rectangular, and oval pools.">
+<meta name="description" content="Free pool gallon calculator: enter dimensions to get total gallons, liters, and a shock estimate for round, rectangular, or oval pools.">
 <meta name="keywords" content="pool gallon calculator, how many gallons in my pool, pool volume calculator, pool chemical calculator, swimming pool calculator">
 <link rel="canonical" href="https://yardcalctools.com/pool-gallon-calculator">
 <meta name="robots" content="index, follow">
+<meta property="og:title" content="Pool Gallon Calculator — Volume & Chemicals (Free Tool)">
+<meta property="og:description" content="Free pool volume calculator for round, rectangular, and oval pools with total gallons, liters, and basic chemical estimates.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yardcalctools.com/pool-gallon-calculator">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pool Gallon Calculator",
+  "url": "https://yardcalctools.com/pool-gallon-calculator",
+  "description": "Free pool gallon calculator: enter dimensions to get total gallons, liters, and a shock estimate for round, rectangular, or oval pools.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -111,8 +133,9 @@
   footer a { color: var(--green-300); text-decoration: none; }
   footer a:hover { color: var(--white); }
   .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
-  @media (max-width: 600px) { .hero { padding: 40px 16px 64px; } nav ul { display: none; } .calc-body { padding: 20px 16px; } .material-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .hero { padding: 40px 16px 64px; } nav { height: auto; min-height: 56px; padding: 8px 14px; flex-wrap: wrap; gap: 4px 12px; } nav ul { gap: 12px; flex-wrap: wrap; } .calc-body { padding: 20px 16px; } .material-grid { grid-template-columns: 1fr; } }
 </style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 <nav>
@@ -122,11 +145,11 @@
 <section class="hero">
   <div class="hero-eyebrow">Free Online Tool</div>
   <h1>Pool Gallon <em>Calculator</em></h1>
-  <p class="hero-sub">Find out exactly how many gallons are in your pool — plus how much chlorine and shock you need.</p>
+  <p class="hero-sub">Find out exactly how many gallons are in your pool — plus a typical shock amount for your pool.</p>
   <div class="hero-badges">
     <span class="hero-badge">✓ Round, rectangular &amp; oval</span>
     <span class="hero-badge">✓ Gallons &amp; liters</span>
-    <span class="hero-badge">✓ Chemical guide included</span>
+    <span class="hero-badge">✓ Shock estimate included</span>
   </div>
 </section>
 <div class="calc-wrapper" id="calculator">
@@ -198,12 +221,12 @@
             <span class="result-lbl">Liters</span>
           </div>
           <div class="result-box">
-            <span class="result-val" id="res-chlorine">—</span>
-            <span class="result-lbl">Chlorine oz (weekly)</span>
+            <span class="result-val" id="res-flow">—</span>
+            <span class="result-lbl">Pump flow (GPM, 8-hr turnover)</span>
           </div>
           <div class="result-box">
             <span class="result-val" id="res-shock">—</span>
-            <span class="result-lbl">Shock oz (opening)</span>
+            <span class="result-lbl">Shock oz (approx., check label)</span>
           </div>
         </div>
         <p class="results-tip" id="results-tip">💡 Tip will appear here.</p>
@@ -215,12 +238,12 @@
   <div class="quick-ref" style="margin-top:48px;">
     <div class="quick-ref-header">📊 Quick Reference — Common Pool Sizes</div>
     <table>
-      <thead><tr><th>Pool Size</th><th>Approx. Gallons</th><th>Chlorine (oz/week)</th></tr></thead>
+      <thead><tr><th>Pool Size</th><th>Approx. Gallons</th><th>Shock (oz, approx.)</th></tr></thead>
       <tbody>
-        <tr><td>12 ft round, 4 ft deep</td><td>~2,700 gal</td><td>~3 oz</td></tr>
-        <tr><td>18 ft round, 4 ft deep</td><td>~6,100 gal</td><td>~6 oz</td></tr>
-        <tr><td>24 ft round, 5 ft deep</td><td>~13,500 gal</td><td>~14 oz</td></tr>
-        <tr><td>16×32 ft, 5 ft avg depth</td><td>~19,200 gal</td><td>~19 oz</td></tr>
+        <tr><td>12 ft round, 4 ft deep</td><td>~3,400 gal</td><td>~5 oz</td></tr>
+        <tr><td>18 ft round, 4 ft deep</td><td>~7,600 gal</td><td>~12 oz</td></tr>
+        <tr><td>24 ft round, 5 ft deep</td><td>~16,900 gal</td><td>~27 oz</td></tr>
+        <tr><td>16×32 ft, 5 ft avg depth</td><td>~19,150 gal</td><td>~31 oz</td></tr>
       </tbody>
     </table>
   </div>
@@ -232,14 +255,15 @@
     </div>
     <h2>Pool Chemical Guide</h2>
     <ul>
-      <li><strong>Chlorine (liquid):</strong> Add ~1 oz per 1,000 gallons per week for maintenance dosing.</li>
-      <li><strong>Shock:</strong> Use ~1 lb of shock per 10,000 gallons when opening, after heavy use, or after a storm.</li>
+      <li><strong>Chlorine:</strong> Dose depends on the product (liquid, tablets, granular) and your test results. Follow the label for your pool volume and re-test before adding more.</li>
+      <li><strong>Shock:</strong> Many products call for about 1 lb per 10,000 gallons when opening, after heavy use, or after a storm. Strength varies, so check the label.</li>
       <li><strong>Algaecide:</strong> Add at pool opening and after any green water event.</li>
       <li><strong>pH:</strong> Keep between 7.2–7.6. Below 7.2, add soda ash. Above 7.6, add muriatic acid.</li>
     </ul>
     <div class="callout">
       <p><strong>Pro tip:</strong> Always test your pool water with a test strip or kit before adding chemicals. Never add chemicals to a pool with bathers — wait at least 30 minutes after dosing.</p>
     </div>
+  <p><strong>Related guide:</strong> <a href="/blog/how-many-gallons-is-my-pool">How many gallons is my pool?</a> Worked examples and a quick chart.</p>
   </article>
 </div>
 <section class="related">
@@ -256,7 +280,7 @@
   <div class="footer-links">
     <a href="/about">About</a><a href="/blog/">Blog</a><a href="/privacy">Privacy Policy</a><a href="/contact">Contact</a><a href="/sitemap.xml">Sitemap</a>
   </div>
-  <p>© 2025 YardCalcTools.com — Free yard and garden calculators for US homeowners.</p>
+  <p>© 2026 YardCalcTools.com — Free yard and garden calculators for US homeowners.</p>
 </footer>
 <script>
   let currentShape = 'rect';
@@ -274,23 +298,23 @@
     let cubicFt = 0;
     if (currentShape === 'round') {
       const d = parseFloat(document.getElementById('diameter').value) || 0;
-      if (!d) { alert('Please enter the pool diameter.'); return; }
+      if (!(d > 0)) { alert('Please enter the pool diameter.'); return; }
       cubicFt = Math.PI * Math.pow(d/2, 2) * depth;
     } else {
       const l = parseFloat(document.getElementById('length').value) || 0;
       const w = parseFloat(document.getElementById('width').value)  || 0;
-      if (!l || !w) { alert('Please enter pool length and width.'); return; }
+      if (!(l > 0) || !(w > 0)) { alert('Please enter pool length and width.'); return; }
       cubicFt = currentShape === 'oval' ? Math.PI * (l/2) * (w/2) * depth : l * w * depth;
     }
     const gallons  = cubicFt * 7.48 * fill;
     const liters   = gallons * 3.785;
-    const chlorine = Math.round(gallons / 1000);
+    const flow     = Math.round(gallons / 480);
     const shock    = Math.round(gallons / 10000 * 16);
     document.getElementById('res-gallons').textContent  = Math.round(gallons).toLocaleString();
     document.getElementById('res-liters').textContent   = Math.round(liters).toLocaleString();
-    document.getElementById('res-chlorine').textContent = chlorine;
+    document.getElementById('res-flow').textContent     = flow;
     document.getElementById('res-shock').textContent    = shock;
-    document.getElementById('results-tip').textContent  = `💡 Your pool holds ~${Math.round(gallons).toLocaleString()} gallons. Add ~${chlorine} oz of liquid chlorine weekly for maintenance, and ~${shock} oz of shock when opening the pool.`;
+    document.getElementById('results-tip').textContent  = `💡 Your pool holds ~${Math.round(gallons).toLocaleString()} gallons. A typical shock dose is ~${shock} oz, but always follow the product label and test your water first. To turn the water over in 8 hours you need about ${flow} GPM of pump flow.`;
     const el = document.getElementById('results');
     el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
     el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

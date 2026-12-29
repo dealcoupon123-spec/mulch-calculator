@@ -12,10 +12,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fence Calculator — Posts, Panels & Concrete (Free Tool)</title>
-<meta name="description" content="Free fence calculator. Enter your yard perimeter to get number of fence posts, panels, rails, and bags of concrete needed. Works for wood, vinyl, and chain-link fences.">
+<meta name="description" content="Free fence calculator: enter yard perimeter to get posts, panels, rails, and concrete bags needed for wood, vinyl, or chain-link fences.">
 <meta name="keywords" content="fence calculator, fence post calculator, how many fence posts do i need, fence panel calculator, fencing cost calculator">
 <link rel="canonical" href="https://yardcalctools.com/fence-calculator">
 <meta name="robots" content="index, follow">
+<meta property="og:title" content="Fence Calculator — Posts, Panels & Concrete (Free Tool)">
+<meta property="og:description" content="Free fence calculator to estimate posts, panels, rails, and bags of concrete for wood, vinyl, or chain-link fencing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yardcalctools.com/fence-calculator">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fence Calculator for Your Yard",
+  "url": "https://yardcalctools.com/fence-calculator",
+  "description": "Free fence calculator: enter yard perimeter to get posts, panels, rails, and concrete bags needed for wood, vinyl, or chain-link fences.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -110,8 +132,9 @@
   footer a { color: var(--green-300); text-decoration: none; }
   footer a:hover { color: var(--white); }
   .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
-  @media (max-width: 600px) { .hero { padding: 40px 16px 64px; } nav ul { display: none; } .calc-body { padding: 20px 16px; } .material-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .hero { padding: 40px 16px 64px; } nav { height: auto; min-height: 56px; padding: 8px 14px; flex-wrap: wrap; gap: 4px 12px; } nav ul { gap: 12px; flex-wrap: wrap; } .calc-body { padding: 20px 16px; } .material-grid { grid-template-columns: 1fr; } }
 </style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 <nav>
@@ -219,10 +242,10 @@
     <table>
       <thead><tr><th>Post Spacing</th><th>Posts per 100 ft</th><th>Concrete Bags (2 per post)</th></tr></thead>
       <tbody>
-        <tr><td>6 feet apart</td><td>~17 posts</td><td>~34 bags</td></tr>
-        <tr><td>8 feet apart</td><td>~13 posts</td><td>~26 bags</td></tr>
+        <tr><td>6 feet apart</td><td>~18 posts</td><td>~36 bags</td></tr>
+        <tr><td>8 feet apart</td><td>~14 posts</td><td>~28 bags</td></tr>
         <tr><td>10 feet apart</td><td>~11 posts</td><td>~22 bags</td></tr>
-        <tr><td>12 feet apart</td><td>~9 posts</td><td>~18 bags</td></tr>
+        <tr><td>12 feet apart</td><td>~10 posts</td><td>~20 bags</td></tr>
       </tbody>
     </table>
   </div>
@@ -242,6 +265,7 @@
     <div class="callout">
       <p><strong>Pro tip:</strong> Use fast-setting concrete (like Quikrete Fast-Setting) — just pour it dry into the hole, add water, and it sets in 20–40 minutes. No mixing required.</p>
     </div>
+  <p><strong>Related guide:</strong> <a href="/blog/how-many-fence-posts-for-100-feet">How many fence posts for 100 feet?</a> Worked examples and a quick chart.</p>
   </article>
 </div>
 <section class="related">
@@ -258,7 +282,7 @@
   <div class="footer-links">
     <a href="/about">About</a><a href="/blog/">Blog</a><a href="/privacy">Privacy Policy</a><a href="/contact">Contact</a><a href="/sitemap.xml">Sitemap</a>
   </div>
-  <p>© 2025 YardCalcTools.com — Free yard and garden calculators for US homeowners.</p>
+  <p>© 2026 YardCalcTools.com — Free yard and garden calculators for US homeowners.</p>
 </footer>
 <script>
   let currentMaterial = 'wood';
@@ -270,10 +294,10 @@
   }
   function calculate() {
     const perimeter = parseFloat(document.getElementById('perimeter').value) || 0;
-    const spacing   = parseFloat(document.getElementById('spacing').value)   || 8;
+    const spacing   = Math.max(parseFloat(document.getElementById('spacing').value) || 8, 1);
     const height    = parseFloat(document.getElementById('height').value)    || 6;
-    const gates     = parseInt(document.getElementById('gates').value)       || 0;
-    if (!perimeter) { alert('Please enter the total fence length.'); return; }
+    const gates     = Math.max(parseInt(document.getElementById('gates').value) || 0, 0);
+    if (!(perimeter > 0)) { alert('Please enter the total fence length.'); return; }
     const posts    = Math.ceil(perimeter / spacing) + 1 + (gates * 2);
     const panels   = Math.ceil(perimeter / spacing);
     const concrete = posts * 2;

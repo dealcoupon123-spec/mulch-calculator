@@ -12,10 +12,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Soil Calculator — Raised Beds & Lawns (Free Tool)</title>
-<meta name="description" content="Free soil calculator. Enter your raised bed or lawn dimensions to get cubic yards, cubic feet, and bags of soil needed. Works for topsoil, potting mix, and compost.">
+<meta name="description" content="Free soil calculator: enter raised bed or lawn size to get cubic yards, cubic feet, and bags needed for topsoil, potting mix, or compost.">
 <meta name="keywords" content="soil calculator, raised bed soil calculator, how much soil do i need, topsoil calculator, cubic yards of soil, garden soil calculator">
 <link rel="canonical" href="https://yardcalctools.com/soil-calculator">
 <meta name="robots" content="index, follow">
+<meta property="og:title" content="Soil Calculator — Raised Beds & Lawns (Free Tool)">
+<meta property="og:description" content="Free soil calculator to estimate cubic yards, cubic feet, and bags of topsoil, potting mix, or compost for your garden.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yardcalctools.com/soil-calculator">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Soil Calculator for Gardens",
+  "url": "https://yardcalctools.com/soil-calculator",
+  "description": "Free soil calculator: enter raised bed or lawn size to get cubic yards, cubic feet, and bags needed for topsoil, potting mix, or compost.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -110,8 +132,9 @@
   footer a { color: var(--green-300); text-decoration: none; }
   footer a:hover { color: var(--white); }
   .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
-  @media (max-width: 600px) { .hero { padding: 40px 16px 64px; } nav ul { display: none; } .calc-body { padding: 20px 16px; } .material-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .hero { padding: 40px 16px 64px; } nav { height: auto; min-height: 56px; padding: 8px 14px; flex-wrap: wrap; gap: 4px 12px; } nav ul { gap: 12px; flex-wrap: wrap; } .calc-body { padding: 20px 16px; } .material-grid { grid-template-columns: 1fr; } }
 </style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 <nav>
@@ -207,7 +230,7 @@
     <table>
       <thead><tr><th>Bed Size</th><th>Depth</th><th>Cubic Feet Needed</th></tr></thead>
       <tbody>
-        <tr><td>4 × 4 ft</td><td>12 inches</td><td>16 cu ft (~10 bags)</td></tr>
+        <tr><td>4 × 4 ft</td><td>12 inches</td><td>16 cu ft (~8 bags)</td></tr>
         <tr><td>4 × 8 ft</td><td>12 inches</td><td>32 cu ft (~16 bags)</td></tr>
         <tr><td>4 × 12 ft</td><td>12 inches</td><td>48 cu ft (~24 bags)</td></tr>
         <tr><td>4 × 8 ft</td><td>18 inches</td><td>48 cu ft (~24 bags)</td></tr>
@@ -232,6 +255,7 @@
     <div class="callout">
       <p><strong>Pro tip:</strong> Soil settles 10–15% after watering. Add 10–15% more than your calculated amount so the bed stays full after the first few waterings.</p>
     </div>
+  <p><strong>Related guide:</strong> <a href="/blog/how-much-soil-for-a-raised-bed">How much soil for a raised bed?</a> Worked examples and a quick chart.</p>
   </article>
 </div>
 <section class="related">
@@ -248,7 +272,7 @@
   <div class="footer-links">
     <a href="/about">About</a><a href="/blog/">Blog</a><a href="/privacy">Privacy Policy</a><a href="/contact">Contact</a><a href="/sitemap.xml">Sitemap</a>
   </div>
-  <p>© 2025 YardCalcTools.com — Free yard and garden calculators for US homeowners.</p>
+  <p>© 2026 YardCalcTools.com — Free yard and garden calculators for US homeowners.</p>
 </footer>
 <script>
   let currentMaterial = 'topsoil';
@@ -261,9 +285,9 @@
   function calculate() {
     const length = parseFloat(document.getElementById('length').value) || 0;
     const width  = parseFloat(document.getElementById('width').value)  || 0;
-    const depth  = parseFloat(document.getElementById('depth').value)  || 12;
-    const beds   = parseInt(document.getElementById('beds').value)     || 1;
-    if (!length || !width) { alert('Please enter both length and width.'); return; }
+    const depth  = Math.max(parseFloat(document.getElementById('depth').value) || 12, 0.1);
+    const beds   = Math.max(parseInt(document.getElementById('beds').value) || 1, 1);
+    if (!(length > 0) || !(width > 0)) { alert('Please enter both length and width.'); return; }
     const cubicFeet  = length * width * (depth / 12) * beds;
     const cubicYards = cubicFeet / 27;
     const bags1      = Math.ceil(cubicFeet);

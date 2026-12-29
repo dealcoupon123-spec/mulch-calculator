@@ -12,10 +12,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gravel Calculator — Cubic Yards & Tons (Free Tool)</title>
-<meta name="description" content="Free gravel calculator. Enter your area and depth to get cubic yards, cubic feet, and tons of gravel needed. Works for pea gravel, river rock, and crushed stone.">
+<meta name="description" content="Free gravel calculator: enter area and depth to get cubic yards, cubic feet, and tons needed for pea gravel, river rock, or crushed stone.">
 <meta name="keywords" content="gravel calculator, cubic yards gravel, how much gravel do i need, pea gravel calculator, crushed stone calculator">
 <link rel="canonical" href="https://yardcalctools.com/gravel-calculator">
 <meta name="robots" content="index, follow">
+<meta property="og:title" content="Gravel Calculator — Cubic Yards & Tons (Free Tool)">
+<meta property="og:description" content="Free gravel calculator to get cubic yards, cubic feet, and tons needed for your driveway, path, or yard project.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yardcalctools.com/gravel-calculator">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gravel Calculator by Yard",
+  "url": "https://yardcalctools.com/gravel-calculator",
+  "description": "Free gravel calculator: enter area and depth to get cubic yards, cubic feet, and tons needed for pea gravel, river rock, or crushed stone.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -114,8 +136,9 @@
   footer a { color: var(--green-300); text-decoration: none; }
   footer a:hover { color: var(--white); }
   .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
-  @media (max-width: 600px) { .hero { padding: 40px 16px 64px; } nav ul { display: none; } .calc-body { padding: 20px 16px; } .material-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .hero { padding: 40px 16px 64px; } nav { height: auto; min-height: 56px; padding: 8px 14px; flex-wrap: wrap; gap: 4px 12px; } nav ul { gap: 12px; flex-wrap: wrap; } .calc-body { padding: 20px 16px; } .material-grid { grid-template-columns: 1fr; } }
 </style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 <nav>
@@ -256,6 +279,7 @@
     <div class="callout">
       <p><strong>Pro tip:</strong> Always order 10–15% more than your calculated amount to account for compaction, settling, and uneven areas. Returning extra is easier than making a second order.</p>
     </div>
+  <p><strong>Related guide:</strong> <a href="/blog/how-much-gravel-do-i-need-for-a-driveway">How much gravel do I need for a driveway?</a> Worked examples and a quick chart.</p>
   </article>
 </div>
 <section class="related">
@@ -291,7 +315,7 @@
     <a href="/contact">Contact</a>
     <a href="/sitemap.xml">Sitemap</a>
   </div>
-  <p>© 2025 YardCalcTools.com — Free yard and garden calculators for US homeowners.</p>
+  <p>© 2026 YardCalcTools.com — Free yard and garden calculators for US homeowners.</p>
 </footer>
 <script>
   let currentUnit = 'ft', currentMaterial = 'pea';
@@ -313,9 +337,9 @@
   function calculate() {
     const length = parseFloat(document.getElementById('length').value) || 0;
     const width  = parseFloat(document.getElementById('width').value)  || 0;
-    const depth  = parseFloat(document.getElementById('depth').value)  || 3;
-    const areas  = parseInt(document.getElementById('areas').value)    || 1;
-    if (!length || !width) { alert('Please enter both length and width.'); return; }
+    const depth  = Math.max(parseFloat(document.getElementById('depth').value) || 3, 0.1);
+    const areas  = Math.max(parseInt(document.getElementById('areas').value) || 1, 1);
+    if (!(length > 0) || !(width > 0)) { alert('Please enter both length and width.'); return; }
     let areaSqFt = currentUnit === 'ft' ? length * width * areas : length * width * 9 * areas;
     const cubicFeet  = areaSqFt * (depth / 12);
     const cubicYards = cubicFeet / 27;
